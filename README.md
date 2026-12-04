@@ -10,15 +10,17 @@ Footer con link e informazioni
 Modale del film: si apre al clic su una locandina e mostra
 l'elenco delle recensioni (stelle, testo, email dell'autore, cestino per eliminare)
 un form per inserire una nuova recensione (voto da 1 a 5 + pulsante Invia)
-Gestione del caricamento e degli errori durante le chiamate di rete
-🛠️ Tecnologie
-React (componenti a classe)
-JavaScript (ES6+)
-Bootstrap / React-Bootstrap
-Fetch API con AbortController
-API OMDb per i dati dei film
-API comments per le recensioni
-Vite
+Gestione del caricamento e degli errori durante le chiamate di rete.
+
+# 🛠️ Tecnologie
+- React (componenti a classe)
+- JavaScript (ES6+)
+-Bootstrap / React-Bootstrap
+-Fetch API con AbortController
+-API OMDb per i dati dei film
+-API comments per le recensioni
+-Vite
+
 📁 Struttura del progetto
 Progetto-settimana-9
 ├── src/
