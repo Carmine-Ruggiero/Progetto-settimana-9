@@ -17,7 +17,7 @@ class MyFooter extends Component {
 					))}
 				</div>
 				<button type="button" className="footer-code">Service Code</button>
-				<small>© 2026 Cinesaga</small>
+				<small>Netflix</small>
 			</footer>
 		);
 	}
