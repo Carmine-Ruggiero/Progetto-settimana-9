@@ -1,3 +1,30 @@
+# Se apri il progetto da ZIP
+
+Lo ZIP di GitHub non contiene il file `.env`, perché contiene le chiavi personali ed è escluso da Git. Per far funzionare il progetto, dalla cartella che contiene `package.json` devi eseguire questi due passaggi:
+
+1. **Crea il file `.env`** copiando l'esempio:
+   ```
+   copy .env.example .env
+   ```
+   Poi aprilo e inserisci i tuoi valori veri di `VITE_OMDB_KEY` e `VITE_STRIVE_TOKEN`, senza spazi attorno al `=` e senza virgolette.
+
+2. **Avvia il progetto**:
+   ```
+   npm run dev
+   ```
+   Poi apri nel browser l'indirizzo che compare nel terminale (di solito `http://localhost:5173`).
+
+Se usi Mac o Linux, al posto di `copy` scrivi `cp .env.example .env`.
+
+Se la cartella `node_modules` non c'è, esegui prima `npm install`.
+
+
+
+
+
+
+
+
 🎬 Netflix clone 
 
 Clone in stile Netflix realizzato in React: una pagina "TV Shows" con righe di locandine divise per saga, ricerca, filtro per genere e una modale per leggere, aggiungere ed eliminare le recensioni di ogni film.
