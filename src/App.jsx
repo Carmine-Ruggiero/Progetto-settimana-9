@@ -1,122 +1,110 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import './App.css'
+import { Component } from 'react';
+import { Container, Dropdown } from 'react-bootstrap';
+import MyNavbar from './components/MyNavbar.jsx';
+import Gallery from './components/Gallery.jsx';
+import MyFooter from './components/MyFooter.jsx';
+import MovieModal from './components/MovieModal.jsx';
+import 'bootstrap/dist/css/bootstrap.min.css';
+import './App.css';
 
-function App() {
-  const [count, setCount] = useState(0)
+const SAGAS = [
+	{ title: 'Harry Potter', saga: 'harry potter' },
+	{ title: 'Avengers', saga: 'avengers' },
+	{ title: 'Star Wars', saga: 'star wars' },
+];
 
-  return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
+class App extends Component {
+	state = { genre: 'all', search: '', large: false, selectedMovie: null };
 
-      <div className="ticks"></div>
+	openMovie = (movie) => this.setState({ selectedMovie: movie });
+	closeMovie = () => this.setState({ selectedMovie: null });
 
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
+	render() {
+		const { genre, search, large, selectedMovie } = this.state;
+		const visible = genre === 'all' ? SAGAS : SAGAS.filter((s) => s.saga === genre);
+		const genreLabel = genre === 'all' ? 'Genres' : SAGAS.find((s) => s.saga === genre).title;
 
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
-  )
+		return (
+			<>
+				<MyNavbar onSearch={(search) => this.setState({ search })} />
+
+				<Container fluid className="page">
+					<div className="page-header">
+						<h2>TV Shows</h2>
+
+						<Dropdown>
+							<Dropdown.Toggle variant="outline-secondary" size="sm" className="genres-btn">
+								{genreLabel}
+							</Dropdown.Toggle>
+							<Dropdown.Menu variant="dark">
+								<Dropdown.Item onClick={() => this.setState({ genre: 'all', search: '' })}>
+									Tutte
+								</Dropdown.Item>
+								{SAGAS.map((s) => (
+									<Dropdown.Item
+										key={s.saga}
+										onClick={() => this.setState({ genre: s.saga, search: '' })}
+									>
+										{s.title}
+									</Dropdown.Item>
+								))}
+							</Dropdown.Menu>
+						</Dropdown>
+
+						<div className="view-toggle">
+							<button
+								type="button"
+								className={!large ? 'on' : ''}
+								onClick={() => this.setState({ large: false })}
+								aria-label="Locandine piccole"
+							>
+								<svg width="20" height="20" viewBox="0 0 16 16" fill="currentColor">
+									<path d="M1 1h4v4H1zm5 0h4v4H6zm5 0h4v4h-4zM1 6h4v4H1zm5 0h4v4H6zm5 0h4v4h-4zM1 11h4v4H1zm5 0h4v4H6zm5 0h4v4h-4z" />
+								</svg>
+							</button>
+							<button
+								type="button"
+								className={large ? 'on' : ''}
+								onClick={() => this.setState({ large: true })}
+								aria-label="Locandine grandi"
+							>
+								<svg width="20" height="20" viewBox="0 0 16 16" fill="currentColor">
+									<path d="M1 1h6v6H1zm8 0h6v6H9zM1 9h6v6H1zm8 0h6v6H9z" />
+								</svg>
+							</button>
+						</div>
+					</div>
+
+					{search ? (
+						<>
+							<button
+								type="button"
+								className="back-link"
+								onClick={() => this.setState({ search: '' })}
+							>
+								Torna alle saghe
+							</button>
+							<Gallery title={`Risultati per "${search}"`} saga={search} large={large} onSelect={this.openMovie} />
+						</>
+					) : (
+						visible.map((s) => (
+							<Gallery key={s.saga} title={s.title} saga={s.saga} large={large} onSelect={this.openMovie} />
+						))
+					)}
+				</Container>
+
+				<MyFooter />
+
+				{selectedMovie && (
+					<MovieModal
+						key={selectedMovie.imdbID}
+						movie={selectedMovie}
+						onHide={this.closeMovie}
+					/>
+				)}
+			</>
+		);
+	}
 }
 
-export default App
+export default App;

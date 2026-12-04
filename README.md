@@ -1,5 +1,9 @@
-# React + Vite
+# Cinesaga (React, class component)
 
-# Progetto-settimana-9 
+Pagina TV Shows con righe di locandine per saga (OMDb). Cliccando una locandina si apre
+una modale con le recensioni del film (API commenti di Strive): elenco, nuova recensione, eliminazione.
 
-Sviluppare una piattaforma di streaming stile Netflix Questo progetto consiste nello sviluppo di una piattaforma di streaming stile Netflix realizzata con React e Vite. L'obiettivo principale è ricreare un'interfaccia moderna, veloce e reattiva per esplorare film e serie TV. L'applicazione include una schermata iniziale con un banner in evidenza e diverse sezioni a scorrimento orizzontale per categoria. I contenuti multimediali e i relativi dettagli, come trame, valutazioni e locandine, vengono recuperati dinamicamente tramite API esterne. Gli utenti possono cercare titoli specifici in tempo reale e filtrare il catalogo in base al genere preferito.
+## Avvio
+1. `npm install`
+2. Nel file `.env` imposta `VITE_OMDB_KEY` (omdbapi.com/apikey.aspx) e `VITE_STRIVE_TOKEN` (il token dato da Strive)
+3. `npm run dev` (dopo ogni modifica al `.env` riavvia Vite)
