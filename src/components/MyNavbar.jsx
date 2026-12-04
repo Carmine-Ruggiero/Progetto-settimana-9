@@ -10,7 +10,7 @@ class MyNavbar extends Component {
 	render() {
 		return (
 			<nav className="nav-netflix">
-				<span className="logo">NETFLIX</span>
+				<span href="#" className="logo">NETFLIX</span>
 				<a href="#">Home</a>
 				<a href="#" className="active">TV Shows</a>
 				<a href="#">Movies</a>

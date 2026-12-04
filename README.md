@@ -42,7 +42,7 @@ Progetto-settimana-9
 ├── package.json
 └── vite.config.js
 🧠 Come funziona
-App.jsx
+# App.jsx #
 
 Componente a classe che tiene lo state principale:
 
@@ -74,10 +74,10 @@ Contiene le chiamate all'API OMDb per cercare i film di ogni saga, così Gallery
 api/comments.js
 
 Raccoglie le chiamate per le recensioni in tre funzioni riutilizzabili:
+- getComments(movieId)
+- postComment(comment)
+- deleteComment(commentId)
 
-getComments(movieId)
-postComment(comment)
-deleteComment(commentId)
 🚀 Installazione e avvio
 bash
 # 1. Clona il repository
@@ -103,9 +103,7 @@ cp .env.example .env
 
 Poi apri .env e compila i valori. Puoi ottenere una chiave gratuita su omdbapi.com.
 
-📸 Screenshot
 
-Aggiungi qui uno screenshot della pagina principale e uno della modale.
 
 🔮 Possibili sviluppi
 Passare ai componenti funzionali con gli hook (useState, useEffect)
@@ -114,4 +112,4 @@ Aggiungere routing con React Router
 Salvare i film preferiti
 
 👤 Autore
-Carmine Ruggiero GitHub: Carmine-Ruggiero
+Carmine-Ruggiero GitHub [https://github.com/Carmine-Ruggiero/Progetto-settimana-9]
